@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111411">
+<link rel="icon" href="data:,">
+<title>Shotmaker — The Art of the Swish</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#101310;--panel:#191d19;--line:#30362f;--cream:#f2f0e8;--muted:#91978d;--lime:#d3f46a;--orange:#ed8952}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}body{background:radial-gradient(ellipse at 50% -20%,#2b3328 0,transparent 50%),var(--bg);padding:0 22px 24px;overflow-x:hidden}
+button{font:inherit;color:inherit}.shell{max-width:1240px;margin:0 auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:35px;height:35px;border-radius:11px;background:var(--lime);color:#20261b;display:grid;place-items:center;font-size:19px;font-weight:900;transform:rotate(-7deg);box-shadow:0 0 26px #d3f46a26}.brand-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;line-height:.9;font-weight:800;letter-spacing:.02em}.brand-name span{color:var(--lime)}.brand-sub{font-size:9px;color:#8e9588;letter-spacing:.18em;text-transform:uppercase;margin-top:5px}.top-right{display:flex;align-items:center;gap:9px}.chip{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#a7ad9f;border:1px solid #ffffff1c;border-radius:30px;padding:9px 12px}.live-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 10px #d3f46a}.main-head{display:flex;align-items:end;justify-content:space-between;padding:22px 2px 17px}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:5px}.title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,4vw,43px);letter-spacing:.025em;line-height:.95;margin:0}.title span{color:#8a9085}.session-note{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:2px}.session-note svg{color:var(--lime)}
+.game-frame{position:relative;border:1px solid #ffffff21;border-radius:12px;overflow:hidden;background:#272b25;box-shadow:0 20px 70px #0007,inset 0 1px #ffffff21}.game-canvas{width:100%;height:min(59vh,610px);min-height:420px;display:block;touch-action:none;cursor:crosshair}.canvas-top{position:absolute;left:20px;right:20px;top:17px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.tag{display:inline-flex;align-items:center;gap:8px;background:#101310b8;border:1px solid #ffffff22;border-radius:6px;padding:9px 11px;backdrop-filter:blur(8px);font-size:10px;color:#d9dccf;letter-spacing:.09em;text-transform:uppercase}.tag strong{color:var(--lime);font-weight:700}.tag .key{font-size:9px;color:#969c91;border-left:1px solid #ffffff2b;padding-left:9px;margin-left:2px}.canvas-bottom{position:absolute;bottom:17px;left:20px;right:20px;display:flex;align-items:end;justify-content:space-between;pointer-events:none}.canvas-tip{font-size:11px;color:#f2f0e8c9;text-shadow:0 1px 6px #000;letter-spacing:.02em}.aim-label{font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:.1em;color:#fff;text-transform:uppercase;text-shadow:0 1px 9px #000;transition:opacity .2s}.aim-label span{color:var(--lime)}
+.dock{margin-top:12px;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.stat-panel,.controls,.score-panel{border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#1c211c,#171a17);min-height:89px}.stat-panel{display:flex;align-items:center;gap:24px;padding:14px 19px}.stat{min-width:64px}.stat-label{font-size:9px;color:#92998d;text-transform:uppercase;letter-spacing:.17em;font-weight:700}.stat-value{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;line-height:1.1;margin-top:2px}.stat-value span{font-size:13px;color:#9ca194;font-family:'DM Sans',sans-serif;font-weight:500}.divider{height:36px;width:1px;background:#ffffff17}.streak{font-size:10px;color:#979e91;line-height:1.5}.streak b{color:var(--lime);font-size:13px}.controls{padding:10px 12px;display:flex;align-items:center;gap:9px}.control-hint{font-size:10px;color:#92998d;line-height:1.4;padding:0 8px 0 2px;max-width:135px}.action{border:1px solid #ffffff24;background:#262c25;border-radius:6px;padding:10px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s;white-space:nowrap}.action:hover{border-color:#d3f46a88;background:#30372b;transform:translateY(-1px)}.action.primary{background:var(--lime);border-color:var(--lime);color:#20251a;padding:12px 17px}.action.primary:hover{background:#e0ff81;box-shadow:0 0 20px #d3f46a30}.score-panel{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:13px 18px;text-align:right}.best-icon{width:35px;height:35px;border-radius:50%;background:#d3f46a14;border:1px solid #d3f46a30;color:var(--lime);display:grid;place-items:center;font-size:16px}.score-small{font-size:9px;color:#92998d;text-transform:uppercase;letter-spacing:.17em;font-weight:700}.score-big{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;line-height:1.05;margin-top:2px}.foot{display:flex;justify-content:space-between;align-items:center;padding:14px 3px 0;color:#70776d;font-size:9px;letter-spacing:.11em;text-transform:uppercase}.foot span:last-child{color:#8e9588}.foot b{color:#b9c0af;font-weight:600}
+@media(max-width:760px){body{padding:0 12px 18px}.topbar{height:64px}.chip{font-size:9px;padding:8px 9px}.chip:nth-child(2){display:none}.main-head{padding:17px 2px 13px}.session-note{font-size:9px;max-width:115px;text-align:right;line-height:1.4}.game-canvas{height:54svh;min-height:390px;max-height:560px}.canvas-top{left:11px;right:11px;top:10px}.canvas-bottom{left:12px;right:12px;bottom:11px}.tag{font-size:9px;padding:8px}.tag .key{display:none}.canvas-tip{font-size:10px;max-width:180px;line-height:1.4}.aim-label{font-size:13px}.dock{grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.stat-panel{grid-column:1/3;min-height:75px;padding:10px 13px;justify-content:space-around}.stat{min-width:54px}.stat-value{font-size:24px}.divider{height:30px}.controls{min-height:76px;padding:8px;gap:6px;justify-content:center}.control-hint{display:none}.action{font-size:9px;padding:10px}.action.primary{padding:11px 13px}.score-panel{min-height:76px;padding:10px 12px;gap:8px}.best-icon{width:30px;height:30px}.score-big{font-size:22px}.foot{font-size:8px;padding-top:11px}.foot span:last-child{display:none}}
+@media(max-width:390px){.brand-name{font-size:21px}.brand-mark{width:31px;height:31px}.stat-panel{gap:12px}.stat-label{font-size:8px}.action{padding:9px 8px}.action.primary{padding:10px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">↗</div><div><div class="brand-name">SHOT<span>MAKER</span></div><div class="brand-sub">The art of the swish</div></div></div>
+  <div class="top-right"><div class="chip"><i class="live-dot"></i>Training session</div><div class="chip">No. 01 &nbsp;·&nbsp; The gym</div></div>
+</header>
+<main>
+  <section class="main-head"><div><div class="eyebrow">Free throw lab &nbsp; / &nbsp; 01</div><h1 class="title">FIND YOUR <span>RHYTHM.</span></h1></div><div class="session-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>One shot at a time.<br>Make each one count.</span></div></section>
+  <section class="game-frame" aria-label="Basketball shooting game">
+    <canvas id="court" class="game-canvas" aria-label="Drag toward the hoop and release to shoot"></canvas>
+    <div class="canvas-top"><div class="tag"><strong>01</strong><span>Practice court</span></div><div class="tag">SHOT TRACKER <span class="key">LIVE</span></div></div>
+    <div class="canvas-bottom"><div class="canvas-tip" id="tip">Drag from the ball toward the hoop, then release to shoot.</div><div class="aim-label" id="aimLabel">AIM <span>TRUE</span></div></div>
+  </section>
+  <section class="dock">
+    <div class="stat-panel"><div class="stat"><div class="stat-label">Made</div><div class="stat-value" id="made">0 <span>/ 0</span></div></div><div class="divider"></div><div class="stat"><div class="stat-label">Accuracy</div><div class="stat-value" id="accuracy">—<span>%</span></div></div><div class="divider"></div><div class="stat"><div class="stat-label">Streak</div><div class="stat-value" id="streak">0<span>×</span></div></div></div>
+    <div class="controls"><div class="control-hint">Aim for the center<br>of the rim.</div><button class="action" id="reset" type="button">↺ &nbsp; Reset</button><button class="action primary" id="shoot" type="button">Take shot&nbsp; ↗</button></div>
+    <div class="score-panel"><div class="best-icon">✦</div><div><div class="score-small">Personal best</div><div class="score-big" id="best">0 <span style="font-size:12px;color:#9ca194;font-family:'DM Sans'">makes</span></div></div></div>
+  </section>
+</main>
+<footer class="foot"><span>SHOTMAKER &nbsp; / &nbsp; SHOOTER'S PARADISE</span><span><b>Built for the love of the game.</b> &nbsp; · &nbsp; 2025</span></footer>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('court'),ctx=canvas.getContext('2d');
+const W=1200,H=680, hoop={x:844,y:276}, start={x:300,y:555};
+const G=980, flightTime=.9;
+let scale=1, pointer={x:hoop.x,y:hoop.y}, aiming=false, shot=null, particles=[], made=0, attempts=0, streak=0, best=Number(localStorage.getItem('shotmaker-best')||0), message='Drag to aim';
+const ui={made:document.getElementById('made'),accuracy:document.getElementById('accuracy'),streak:document.getElementById('streak'),best:document.getElementById('best'),tip:document.getElementById('tip'),aim:document.getElementById('aimLabel')};
+ui.best.innerHTML=`${best} <span style="font-size:12px;color:#9ca194;font-family:'DM Sans'">streak</span>`;
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}
+new ResizeObserver(resize).observe(canvas);resize();
+function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function line(x1,y1,x2,y2,color,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+// Fixed grain gives the timber and painted walls a tactile, non-repeating finish.
+let grain=[];let seed=37;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}for(let i=0;i<1500;i++)grain.push({x:rand()*W,y:rand()*H,a:rand(),l:4+rand()*28});
+function drawScene(t){
+  // Warm, late-afternoon training gym
+  let bg=ctx.createLinearGradient(0,0,0,500);bg.addColorStop(0,'#77817a');bg.addColorStop(.48,'#c5b89d');bg.addColorStop(1,'#7d6850');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  // Ceiling beams and high clerestory windows
+  ctx.fillStyle='#2d3532';ctx.fillRect(0,0,W,40);ctx.fillStyle='#414b46';ctx.fillRect(0,39,W,9);
+  for(let i=0;i<6;i++){let x=80+i*205;ctx.fillStyle='#d9d4c0';ctx.fillRect(x,78,145,156);ctx.fillStyle='#b6c0b4';ctx.fillRect(x+7,85,131,140);let glow=ctx.createLinearGradient(x,85,x+130,220);glow.addColorStop(0,'#f1e8c9');glow.addColorStop(1,'#94a69c');ctx.fillStyle=glow;ctx.fillRect(x+7,85,131,140);ctx.fillStyle='#eef1d9';ctx.fillRect(x+69,84,4,142);ctx.fillRect(x+7,151,131,4);ctx.fillStyle='#ffffff1a';ctx.beginPath();ctx.moveTo(x+10,90);ctx.lineTo(x+81,90);ctx.lineTo(x+26,222);ctx.lineTo(x+8,222);ctx.fill();}
+  // Gym wall, subtle concrete block courses
+  let wall=ctx.createLinearGradient(0,240,0,492);wall.addColorStop(0,'#8d8a78');wall.addColorStop(.55,'#a49b84');wall.addColorStop(1,'#6f6654');ctx.fillStyle=wall;ctx.fillRect(0,239,W,255);
+  for(let row=0;row<7;row++){let y=255+row*34;line(0,y,W,y,'#ffffff14',1);for(let col=-1;col<11;col++){let x=col*126+(row%2)*63;line(x,y,x,y+34,'#323c3618',1)}}
+  // Warm sunlight falling through windows
+  ctx.save();ctx.globalAlpha=.11;for(let i=0;i<4;i++){let x=95+i*245;ctx.fillStyle='#fff1be';ctx.beginPath();ctx.moveTo(x,220);ctx.lineTo(x+140,220);ctx.lineTo(x+270,500);ctx.lineTo(x-110,500);ctx.closePath();ctx.fill()}ctx.restore();
+  // Dark lower wall and base trim
+  ctx.fillStyle='#353d38';ctx.fillRect(0,452,W,42);ctx.fillStyle='#596059';ctx.fillRect(0,452,W,5);ctx.fillStyle='#252b27';ctx.fillRect(0,488,W,10);
+  // Court floor perspective
+  let floor=ctx.createLinearGradient(0,492,0,H);floor.addColorStop(0,'#936644');floor.addColorStop(.35,'#bd8958');floor.addColorStop(1,'#70462e');ctx.fillStyle=floor;ctx.fillRect(0,495,W,H-495);
+  // Plank seams narrow toward the back of the court
+  for(let row=0;row<7;row++){let y=500+row*31;line(0,y,W,y,'#3c281d35',1);line(0,y+1,W,y+1,'#f7d19b12',1)}
+  for(let x=-140;x<1400;x+=112){ctx.beginPath();ctx.moveTo(600+(x-600)*.16,495);ctx.lineTo(x,H);ctx.strokeStyle='#4a302322';ctx.lineWidth=1;ctx.stroke()}
+  // Fine woodgrain marks
+  for(const g of grain){if(g.y>497){ctx.globalAlpha=.025+g.a*.045;ctx.strokeStyle=g.a>.5?'#fff0ca':'#21150d';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(g.x+g.l,g.y+(g.a-.5)*2);ctx.stroke()}}
+  ctx.globalAlpha=1;
+  // Court paint lines and lane perspective
+  ctx.strokeStyle='#f8e6bf9c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,622);ctx.lineTo(1200,622);ctx.stroke();ctx.beginPath();ctx.moveTo(438,495);ctx.lineTo(400,680);ctx.moveTo(770,495);ctx.lineTo(810,680);ctx.stroke();ctx.beginPath();ctx.ellipse(604,595,143,85,0,Math.PI,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(842,535,177,Math.PI*.56,Math.PI*1.52);ctx.stroke();
+  // Far court lights, benches and a little gym detail
+  ctx.fillStyle='#333b36';roundedRect(ctx,80,421,202,28,5);ctx.fill();ctx.fillStyle='#a88b61';ctx.fillRect(96,415,170,8);ctx.fillStyle='#38403b';ctx.fillRect(103,449,8,26);ctx.fillRect(253,449,8,26);ctx.fillStyle='#6a7169';ctx.fillRect(1040,398,93,46);ctx.fillStyle='#202722';ctx.fillRect(1048,405,77,31);ctx.fillStyle='#d4d8c5';ctx.font='700 12px sans-serif';ctx.fillText('HOME',1062,425);
+  // Backboard support pole and base, behind the board
+  ctx.fillStyle='#3c4641';ctx.beginPath();ctx.moveTo(921,239);ctx.lineTo(947,239);ctx.lineTo(957,490);ctx.lineTo(898,490);ctx.closePath();ctx.fill();ctx.fillStyle='#2b332e';roundedRect(ctx,870,478,122,20,6);ctx.fill();ctx.fillStyle='#657069';ctx.fillRect(888,483,80,4);
+  // Backboard shadow, acrylic slab and painted target box
+  ctx.fillStyle='#17211e55';ctx.beginPath();ctx.moveTo(781,174);ctx.lineTo(947,185);ctx.lineTo(944,274);ctx.lineTo(778,263);ctx.closePath();ctx.fill();
+  let board=ctx.createLinearGradient(790,180,940,270);board.addColorStop(0,'#f7f5e9');board.addColorStop(.45,'#dce4dc');board.addColorStop(1,'#9aaba4');ctx.fillStyle=board;ctx.beginPath();ctx.moveTo(784,165);ctx.lineTo(947,176);ctx.lineTo(944,265);ctx.lineTo(781,254);ctx.closePath();ctx.fill();ctx.strokeStyle='#f5f2e7';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#db6543';ctx.lineWidth=4;ctx.strokeRect(830,207,69,47);ctx.fillStyle='#ffffff2b';ctx.beginPath();ctx.moveTo(789,169);ctx.lineTo(821,171);ctx.lineTo(812,251);ctx.lineTo(783,250);ctx.closePath();ctx.fill();
+  // Rim, brackets and net: foreground components are redrawn after the ball too
+  ctx.strokeStyle='#38352c';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(842,258);ctx.lineTo(842,275);ctx.stroke();ctx.strokeStyle='#e07843';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(842,278,47,9,0,Math.PI,Math.PI*2);ctx.stroke();
+  drawNet(t);
+  // Soft vignette
+  let vignette=ctx.createRadialGradient(600,310,210,600,310,770);vignette.addColorStop(0,'#0000');vignette.addColorStop(1,'#10171055');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+}
+function drawNet(t){ctx.save();ctx.strokeStyle='#f3eee0b8';ctx.lineWidth=1.35;let sway=Math.sin(t/430)*2;for(let i=0;i<=6;i++){let x=800+i*14;ctx.beginPath();ctx.moveTo(x,281);ctx.quadraticCurveTo(842+sway,306,x+5+(i-3)*1.7,337);ctx.stroke()}for(let j=1;j<=3;j++){let y=281+j*13;let left=800+j*2.1,right=884-j*2.1;ctx.beginPath();ctx.moveTo(left,y);ctx.quadraticCurveTo(842+sway,y+4,right,y);ctx.stroke()}ctx.restore()}
+function ballPath(t){let s=shot;if(!s)return null;let x=s.x+s.vx*t,y=s.y+s.vy*t+.5*G*t*t;return{x,y}}
+function aimVelocity(target){let T=flightTime,dx=target.x-start.x,dy=target.y-start.y;return{vx:dx/T,vy:(dy-.5*G*T*T)/T}}
+function drawTrajectory(){if(shot)return;let v=aimVelocity(pointer),n=32;ctx.save();ctx.setLineDash([5,8]);ctx.lineWidth=2;ctx.strokeStyle='#e4f5b7b8';ctx.beginPath();for(let i=0;i<=n;i++){let t=i/n*flightTime,x=start.x+v.vx*t,y=start.y+v.vy*t+.5*G*t*t;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(pointer.x,pointer.y,13,0,Math.PI*2);ctx.strokeStyle='#d3f46a';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.arc(pointer.x,pointer.y,3,0,Math.PI*2);ctx.fillStyle='#d3f46a';ctx.fill();ctx.restore()}
+function drawBall(x,y,r=21){
+  // Ground shadow stretches and softens as the ball climbs.
+  let height=Math.max(0,start.y-y),shadowY=590+height*.13,opacity=Math.max(.08,.28-height/1200),shadowR=Math.max(12,31-height*.025);
+  ctx.save();ctx.globalAlpha=opacity;ctx.fillStyle='#17120d';ctx.beginPath();ctx.ellipse(x+10,shadowY,shadowR,shadowR*.26,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.save();ctx.shadowColor='#1a110c9c';ctx.shadowBlur=16;ctx.shadowOffsetX=5;ctx.shadowOffsetY=9;
+  let leather=ctx.createRadialGradient(x-r*.38,y-r*.48,r*.08,x,y,r*1.15);leather.addColorStop(0,'#f0a15a');leather.addColorStop(.32,'#d97835');leather.addColorStop(.72,'#b64d22');leather.addColorStop(1,'#712b18');ctx.fillStyle=leather;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+  // Pebbled grain, clipped to the leather surface.
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r-.6,0,Math.PI*2);ctx.clip();for(let i=0;i<95;i++){let a=i*2.3999632297,rr=Math.sqrt((i+.5)/95)*r*.92;let px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;ctx.fillStyle=i%2?'#511f1233':'#ffd39a32';ctx.beginPath();ctx.arc(px,py,.65+(i%3)*.18,0,Math.PI*2);ctx.fill()}
+  ctx.strokeStyle='#321d16';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-r*.96,y-r*.12);ctx.bezierCurveTo(x-r*.25,y-r*.42,x+r*.18,y+r*.42,x+r*.96,y+r*.1);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r*.12,y-r*.96);ctx.bezierCurveTo(x-r*.42,y-r*.25,x+r*.42,y+r*.25,x+r*.12,y+r*.96);ctx.stroke();ctx.beginPath();ctx.ellipse(x,y,r*.46,r*.99,.66,0,Math.PI*2);ctx.stroke();ctx.restore();
+  // Tiny specular edge gives the rubber a rounded, weighty finish.
+  let shine=ctx.createRadialGradient(x-r*.42,y-r*.52,0,x-r*.3,y-r*.35,r*.62);shine.addColorStop(0,'#ffffff46');shine.addColorStop(1,'#ffffff00');ctx.fillStyle=shine;ctx.beginPath();ctx.arc(x,y,r-.5,0,Math.PI*2);ctx.fill();ctx.restore();
+}
+function screenPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function setTip(text){ui.tip.textContent=text}
+function refreshStats(){ui.made.innerHTML=`${made} <span>/ ${attempts}</span>`;ui.accuracy.innerHTML=`${attempts?Math.round(made/attempts*100):'—'}<span>%</span>`;ui.streak.innerHTML=`${streak}<span>×</span>`;ui.best.innerHTML=`${best} <span style="font-size:12px;color:#9ca194;font-family:'DM Sans'">streak</span>`}
+function fire(target=pointer){if(shot)return;const p={x:Math.max(35,Math.min(W-35,target.x)),y:Math.max(70,Math.min(610,target.y))};let v=aimVelocity(p);shot={x:start.x,y:start.y,vx:v.vx,vy:v.vy,time:0,elapsed:0,bounces:0,scored:false,done:false};attempts++;refreshStats();message='In the air';setTip('Watch the flight. Every rep counts.');ui.aim.innerHTML='IN <span>FLIGHT</span>'}
+function finishShot(scored){if(!shot||shot.done)return;shot.done=true;shot.scored=scored;shot.finishedAt=performance.now();if(scored){made++;streak++;if(streak>best){best=streak;localStorage.setItem('shotmaker-best',String(best))}message='SWISH';setTip(streak>1?`${streak} in a row. Stay in your pocket.`:'Pure. Find that same release.');ui.aim.innerHTML='GOOD <span>RELEASE</span>';for(let i=0;i<30;i++){let a=Math.random()*Math.PI*2,s=50+Math.random()*200;particles.push({x:hoop.x,y:hoop.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-70,life:.7+Math.random()*.7,max:.7+Math.random()*.7,color:i%3?'#d3f46a':'#fff4cb'})}}else{streak=0;message='NEXT ONE';setTip('Reset your feet. Breathe. Take the next one.');ui.aim.innerHTML='RESET <span>AND GO</span>'}refreshStats();setTimeout(()=>{if(shot&&shot.done){shot=null;pointer={x:hoop.x,y:hoop.y};ui.aim.innerHTML='AIM <span>TRUE</span>';setTip('Drag from the ball toward the hoop, then release to shoot.')}},850)}
+function update(dt){if(shot&&!shot.done){let s=shot,prevY=s.y,prevX=s.x,prevVy=s.vy+G*s.time;s.time+=dt;s.elapsed+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt+.5*G*(s.time*s.time-(s.time-dt)*(s.time-dt));let vy=s.vy+G*s.time;
+  // Rim plane crossing: center-window swishes, edge contacts kick the ball away.
+  if(prevY<278&&s.y>=278&&vy>0&&s.x>791&&s.x<895){if(s.x>807&&s.x<879){finishShot(true)}else if(!s.done&&s.bounces<2){s.bounces++;s.x=prevX;s.y=256;s.vx=s.x<835?-Math.abs(s.vx)*.52:Math.abs(s.vx)*.48;s.vy=-Math.abs(vy)*.42;s.time=0}}
+  if(!s.done&&s.y>588&&s.bounces<3){s.bounces++;s.y=588;s.vy=-Math.abs(vy)*.48;s.vx*=.72;s.time=0}
+  if(!s.done&&(s.elapsed>2.35||s.x<-80||s.x>1280||s.y>760))finishShot(false)
+ }
+ for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.vx*=.99;if(p.life<=0)particles.splice(i,1)}
+}
+function draw(t){ctx.clearRect(0,0,W,H);drawScene(t);drawTrajectory();
+  let bx=start.x,by=start.y;if(shot){bx=shot.x;by=shot.y;}
+  if(!shot||!shot.done||shot.scored)drawBall(bx,by,shot?Math.max(9,21-Math.max(0,shot.y-300)*.006):21);
+  // Repaint rim and net over the ball, so it can pass through the hoop.
+  ctx.strokeStyle='#38352c';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(842,258);ctx.lineTo(842,275);ctx.stroke();ctx.strokeStyle='#e07843';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(842,278,47,9,0,Math.PI,Math.PI*2);ctx.stroke();drawNet(t);
+  for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+  if(shot&&shot.done&&shot.scored){let a=Math.min(1,(performance.now()-shot.finishedAt)/1000);ctx.save();ctx.globalAlpha=Math.max(0,1-a);ctx.textAlign='center';ctx.font='800 44px "Barlow Condensed",sans-serif';ctx.fillStyle='#f1f5df';ctx.shadowColor='#0009';ctx.shadowBlur=12;ctx.fillText('SWISH',842,210-a*27);ctx.restore()}
+}
+function loop(now){let dt=Math.min(.033,(now-(loop.last||now))/1000);loop.last=now;update(dt);draw(now);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+let downPoint=null,dragged=false;
+canvas.addEventListener('pointerdown',e=>{if(shot)return;e.preventDefault();downPoint=screenPoint(e);pointer=downPoint;dragged=false;aiming=true;canvas.setPointerCapture(e.pointerId);ui.aim.innerHTML='SET <span>YOUR LINE</span>'});
+canvas.addEventListener('pointermove',e=>{if(shot)return;let p=screenPoint(e);if(aiming){pointer=p;if(downPoint&&Math.hypot(p.x-downPoint.x,p.y-downPoint.y)>6)dragged=true}else if(e.pointerType==='mouse'){pointer=p}});
+canvas.addEventListener('pointerup',e=>{if(!aiming||shot)return;e.preventDefault();pointer=screenPoint(e);aiming=false;fire(pointer)});
+canvas.addEventListener('pointercancel',()=>{aiming=false});
+document.getElementById('shoot').addEventListener('click',()=>fire(pointer));
+document.getElementById('reset').addEventListener('click',()=>{shot=null;made=0;attempts=0;streak=0;particles=[];pointer={x:hoop.x,y:hoop.y};message='Drag to aim';refreshStats();ui.aim.innerHTML='AIM <span>TRUE</span>';setTip('Drag from the ball toward the hoop, then release to shoot.')});
+window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();fire(pointer)}if(e.key.toLowerCase()==='r')document.getElementById('reset').click()});
+refreshStats();
+})();
+</script>
+</body>
+</html>
