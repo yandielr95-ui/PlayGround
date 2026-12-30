@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101b1c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='54'%3E🐈‍⬛%3C/text%3E%3C/svg%3E" />
+  <title>Moonpaw — Rooftop Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport" aria-label="3D rooftop game"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><span class="brand-name">MOONPAW</span><span class="brand-sub">ROOFTOP RUN</span></div></div>
+      <div class="level-tag"><span class="live-dot"></span> LEVEL 03 <b>·</b> THE RAIN GARDEN</div>
+      <button id="sound-btn" class="sound-btn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="hud" aria-live="polite">
+      <div class="objective-card"><div class="eyebrow">TONIGHT'S HAUL</div><div class="haul-row"><span class="fish-icon">◉</span><strong id="haul-count">0</strong><span class="haul-total">/ 5 tins</span><span id="haul-progress" class="progress-dots"></span></div></div>
+      <div class="timer-card"><span class="eyebrow">BEFORE SUNRISE</span><strong id="timer">01:30</strong><div class="timer-track"><i id="timer-fill"></i></div></div>
+      <div class="heart-card"><span class="eyebrow">NINE LIVES?</span><div id="hearts" class="hearts">♥ ♥ ♥</div></div>
+      <div class="scent-card"><span class="eyebrow">SCENT DECOY</span><div id="scent-pips" class="scent-pips"><i></i><i></i><i></i></div></div>
+    </section>
+    <div class="toast" id="toast">A little fishy...</div>
+    <div class="bottom-hint"><span class="keycap">WASD</span> MOVE <i>·</i> <span class="keycap">SPACE</span> HOP <i>·</i> <span class="keycap">Q</span> SCENT DECOY</div>
+    <div id="touch-controls" aria-label="Touch controls">
+      <div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div>
+      <div class="touch-actions"><button id="touch-hop">HOP</button><button id="touch-decoy">SCENT</button></div>
+    </div>
+    <div id="overlay" class="overlay">
+      <div class="intro-card">
+        <div class="intro-stamp">A TINY NIGHT HEIST <span>✦</span></div>
+        <div class="cat-portrait">🐈‍⬛</div>
+        <h1>Moonpaw<span>.</span></h1>
+        <p class="subtitle">The Rain Garden</p>
+        <p class="intro-copy">The rooftop dogs are on patrol. Swipe <b>5 fish tins</b> and slip through the moon gate before sunrise.</p>
+        <div class="mechanic-note"><span class="note-icon">〰</span><span><b>NEW TRICK · SCENT DECOY</b><br>Tap <kbd>Q</kbd> to leave a fishy phantom trail. Dogs will chase the scent. <em>3 uses · recharges at tins.</em></span></div>
+        <button id="play-btn" class="play-btn">START THE HEIST <span>↗</span></button>
+        <div class="controls-note">WASD / ARROWS TO SNEAK <span>·</span> SPACE TO HOP OVER TROUBLE</div>
+      </div>
+    </div>
+    <div id="end-overlay" class="overlay hidden"><div class="intro-card end-card"><div class="intro-stamp" id="end-stamp">NIGHT'S NOT OVER</div><div class="cat-portrait" id="end-icon">🌙</div><h1 id="end-title">Clean getaway<span>.</span></h1><p class="intro-copy" id="end-copy">The moon is yours tonight.</p><button id="again-btn" class="play-btn">RUN IT BACK <span>↻</span></button></div></div>
+    <div class="corner-label">EST. AFTER DARK <span>◌</span> 2025</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
