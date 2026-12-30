@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Port Velora: The Hollow</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030506;color:#e9ecef;font-family:system-ui,Arial}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 8px #000}#top{position:absolute;top:16px;left:16px;font-size:12px;letter-spacing:2px;color:#b8c3c8}#objective{position:absolute;top:44px;left:16px;font-size:14px;max-width:70%;color:#e5e7eb}#status{position:absolute;bottom:18px;left:16px;font-size:12px;color:#c5cdd0}#cross{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#dce7e7;box-shadow:0 0 8px #fff;transform:translate(-50%,-50%)}#msg{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-size:14px;letter-spacing:2px;text-align:center;color:#e5e7eb;max-width:85%}#start{position:fixed;inset:0;background:radial-gradient(ellipse at center,#172023 0,#050809 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}#panel{max-width:480px}h1{font-size:clamp(36px,9vw,68px);line-height:.9;letter-spacing:3px;margin:0 0 18px;color:#c7d0d1;text-shadow:0 0 22px #718184}p{line-height:1.55;color:#aeb9ba;font-size:14px}button{border:1px solid #758487;background:#172124;color:#e9eeee;padding:13px 24px;border-radius:8px;font-weight:800;letter-spacing:2px}#controls{position:fixed;inset:auto 14px 16px;display:flex;justify-content:space-between;pointer-events:none}#move,#look{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px;pointer-events:auto}#look{display:flex;align-items:end} .ctl{width:48px;height:48px;padding:0;border:1px solid #81909388;background:#17212499;border-radius:12px;font-size:18px;touch-action:none}#move .up{grid-column:2}#move .left{grid-column:1;grid-row:2}#move .down{grid-column:2;grid-row:2}#move .right{grid-column:3;grid-row:2}#look button{font-size:11px;width:62px}#hint{position:absolute;bottom:90px;right:18px;font-size:10px;color:#8f9b9d;text-align:right}
+</style></head><body>
+<div id="start"><div id="panel"><h1>THE HOLLOW</h1><p>Port Velora closed its old hospital years ago. Your radio is still receiving a signal from below. Find the basement exit. Something is moving in the dark.</p><p>WASD move · Mouse look · Shift sprint · F flashlight · E open doors / use items<br>Find the brass key, then reach the basement exit. On mobile, use the on-screen controls.</p><button id="begin">ENTER THE HOSPITAL</button></div></div>
+<div id="hud"><div id="top">PORT VELORA // NIGHT SHIFT</div><div id="objective">Find the stairwell. Follow the emergency lights.</div><div id="status">FLASHLIGHT: ON · STAMINA: 100%</div><div id="cross"></div><div id="msg"></div><div id="hint">WASD · SHIFT · F · E</div></div>
+<div id="controls"><div id="move"><button class="ctl up" data-k="w">▲</button><button class="ctl left" data-k="a">◀</button><button class="ctl down" data-k="s">▼</button><button class="ctl right" data-k="d">▶</button></div><div id="look"><button class="ctl" data-k="turnl">LOOK ◀</button><button class="ctl" data-k="turnr">LOOK ▶</button><button class="ctl" data-k="f">LIGHT</button><button class="ctl" data-k="e">USE</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x030607);scene.fog=new THREE.FogExp2(0x05090a,.045);
+const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,90);camera.position.set(0,1.65,7);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.setClearColor(0x030607);document.body.appendChild(renderer.domElement);
+const clock=new THREE.Clock(),keys={},colliders=[],doors=[];let yaw=0,pitch=0,flash=true,stamina=100,monster,monsterLight,game=false,dead=false,exitUnlocked=false,interactMsg=0;
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function texture(base,grit,seed=1,kind='wall'){
+ const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);let s=seed>>>0;const rand=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+ for(let i=0;i<26000;i++){const x=rand()*512,y=rand()*512,a=.018+rand()*.1;g.fillStyle=`rgba(${grit},${a})`;g.fillRect(x,y,1+rand()*5,1+rand()*3)}
+ if(kind==='wall'){
+  for(let i=0;i<14;i++){const x=rand()*512,w=3+rand()*28;const grad=g.createLinearGradient(x,0,x+w,0);grad.addColorStop(0,'rgba(8,13,12,0)');grad.addColorStop(.5,`rgba(12,18,16,${.04+rand()*.12})`);grad.addColorStop(1,'rgba(8,13,12,0)');g.fillStyle=grad;g.fillRect(x,0,w,512)}
+  for(let y=64;y<512;y+=128){g.fillStyle='rgba(15,20,19,.2)';g.fillRect(0,y,512,2);g.fillStyle='rgba(210,215,203,.035)';g.fillRect(0,y+2,512,1)}
+ }else{
+  for(let y=0;y<512;y+=128)for(let x=0;x<512;x+=128){g.strokeStyle='rgba(8,12,11,.25)';g.lineWidth=2;g.strokeRect(x+1,y+1,126,126);g.strokeStyle='rgba(205,211,198,.035)';g.lineWidth=1;g.strokeRect(x+3,y+3,122,122)}
+ }
+ for(let i=0;i<18;i++){const x=rand()*512,y=rand()*512,r=8+rand()*50;const grad=g.createRadialGradient(x,y,1,x,y,r);grad.addColorStop(0,`rgba(8,14,13,${.025+rand()*.07})`);grad.addColorStop(1,'rgba(8,14,13,0)');g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2)}
+ const n=document.createElement('canvas');n.width=n.height=512;const ng=n.getContext('2d'),im=ng.createImageData(512,512);for(let i=0;i<im.data.length;i+=4){const v=112+Math.floor(rand()*32);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}ng.putImageData(im,0,0);
+ const t=new THREE.CanvasTexture(c),b=new THREE.CanvasTexture(n);for(const q of [t,b]){q.wrapS=q.wrapT=THREE.RepeatWrapping;q.repeat.set(2,8);q.anisotropy=8}t.colorSpace=THREE.SRGBColorSpace;
+ return {map:t,bumpMap:b,bumpScale:kind==='wall'?.055:.035};
+}
+const wall= new THREE.MeshStandardMaterial({...texture('#59605d','210,220,210',4,'wall'),roughness:.94}),floor= new THREE.MeshStandardMaterial({...texture('#303735','180,190,180',7,'floor'),roughness:.88}),ceiling=mat(0x252b29),rust=mat(0x443b34),dark=mat(0x080d0e),glass= new THREE.MeshPhysicalMaterial({color:0x293d3e,roughness:.14,metalness:.28,clearcoat:.65,transparent:true,opacity:.82});
+function box(x,y,z,w,h,d,m,collide=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(collide)colliders.push({x,z,w,d});return o}
+box(0,-.18,-18,9,.35,58,floor,false);box(0,4.05,-18,9,.3,58,ceiling,false);
+ // chipped tile seams and worn base trim bring scale and surface detail into the corridor
+ for(let z=8;z>-48;z-=2){for(const x of [-2,0,2])box(x,-.001,z,.012,.008,1.96,mat(0x202725,.98),false)}
+ for(const x of [-4.42,4.42])box(x,.18,-18,.08,.28,58,mat(0x343a36),false);
+box(-4.65,1.9,-18,.35,4,58,wall);box(4.65,1.9,-18,.35,4,58,wall);
+for(let z=-46;z<10;z+=7){box(-2.8,1.85,z,.12,3.7,.12,rust,false);box(2.8,1.85,z,.12,3.7,.12,rust,false)}
+// side rooms and corridor partitions
+for(const z of [-8,-20,-32,-44]){box(-2.7,1.9,z,3.7,3.8,.25,wall);box(2.7,1.9,z,3.7,3.8,.25,wall);box(-1.7,1.9,z+2.2,.16,3.8,4.2,wall);box(1.7,1.9,z+2.2,.16,3.8,4.2,wall)}
+// door panels
+for(const z of [-8,-20,-32,-44]){const d=box(0,1.55,z,1.8,3.1,.14,mat(0x303936),false);const blocker={x:0,z,w:1.8,d:.25};colliders.push(blocker);doors.push({mesh:d,z,blocker,open:false,slide:0});box(-.72,1.5,z-.1,.08,.08,.08,mat(0xb5a16c),false)}
+// ceiling fixtures, emergency lights, flicker
+const lamps=[];for(let z=5;z>-50;z-=8){const l=new THREE.PointLight(0xb9d6ce,1.5,10,2);l.position.set(0,3.55,z);scene.add(l);const fixture=box(0,3.83,z,1.3,.08,.3,mat(0x8e9b94,.5),false);lamps.push(l);const red=new THREE.PointLight(0x9d1616,1.2,6);red.position.set(-4.2,2.5,z-3);scene.add(red);box(-4.4,2.5,z-3,.08,.5,.2,mat(0x8b1e19),false)}
+// scattered hospital props
+for(const z of [-5,-15,-27,-39]){box(-3.5,.55,z,1.2,.9,2.1,mat(0x59615d),false);box(-3.5,1.05,z,1.25,.08,2.15,mat(0xb3b6ae),false);for(const x of [-4,-3]){const leg=box(x,.22,z,.07,.5,.07,rust,false)}box(3.3,.8,z,1.1,1.5,.7,mat(0x343c3a),false);box(3.3,1.58,z,1.15,.08,.75,glass,false)}
+// puddles and debris
+for(let i=0;i<30;i++){const x=(Math.sin(i*88)*3.6),z=-Math.abs(i*1.63)-1;const p=new THREE.Mesh(new THREE.CircleGeometry(.25+(i%4)*.13,20),new THREE.MeshStandardMaterial({color:0x172526,metalness:.3,roughness:.15,transparent:true,opacity:.7}));p.rotation.x=-Math.PI/2;p.position.set(x,.012,z);scene.add(p)}
+// exit door at far end
+const exit=box(0,1.7,-49,2.5,3.4,.25,mat(0x263c36),false);box(0,3.45,-49,3,.12,.5,mat(0x9c2924),false);
+const keyObj=new THREE.Mesh(new THREE.BoxGeometry(.22,.05,.08),mat(0xe0bf69, .3,.8));keyObj.position.set(2.9,.14,-39);scene.add(keyObj);let hasKey=false;
+// flashlight
+const spot=new THREE.SpotLight(0xe1f1ed,82,30,Math.PI/7,.45,1.3);spot.position.set(0,0,0);spot.target.position.set(0,0,-1);camera.add(spot,spot.target);scene.add(camera);const ambient=new THREE.AmbientLight(0x9aa9a5,.14);scene.add(ambient);
+// stalker
+const body=new THREE.Group();const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.95,5,8),mat(0x101516));torso.position.y=1.1;body.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.31,16,12),mat(0x151a19));head.position.y=1.95;body.add(head);for(const x of [-.12,.12]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0xb21c17}));eye.position.set(x,2,.25);body.add(eye)}body.position.set(0,0,-38);scene.add(body);monster=body;monsterLight=new THREE.PointLight(0x7c1010,1.2,3);monsterLight.position.set(0,1.9,0);body.add(monsterLight);
+const player={x:0,z:7,vx:0,vz:0};function blocked(x,z){if(x<-4.05||x>4.05||z>8||z<-51)return true;for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.32&&Math.abs(z-c.z)<c.d/2+.32)return true}return false}
+function say(t){document.querySelector('#msg').textContent=t;interactMsg=2.4}
+function interact(){
+ const nearDoor=doors.filter(d=>!d.open&&Math.abs(player.z-d.z)<1.75&&Math.abs(player.x)<2).sort((a,b)=>Math.abs(a.z-player.z)-Math.abs(b.z-player.z))[0];
+ if(nearDoor){nearDoor.open=true;colliders.splice(colliders.indexOf(nearDoor.blocker),1);say('The swollen ward door groans open.');return}
+ if(Math.abs(player.x-2.9)<1.4&&Math.abs(player.z+39)<1.8){hasKey=true;keyObj.visible=false;say('A cold brass key. It fits the basement exit.');return}
+ if(Math.abs(player.z+47)<2&&Math.abs(player.x)<2){if(hasKey){exitUnlocked=true;say('The lock turns. The exit is open.');exit.material=mat(0x53645b)}else say('Locked. Search the ward for a key.');return}say('Only silence answers.')
+}
+function reset(){player.x=0;player.z=7;player.vx=player.vz=0;camera.position.set(0,1.65,7);yaw=0;pitch=0;stamina=100;dead=false;hasKey=false;exitUnlocked=false;keyObj.visible=true;exit.material=mat(0x263c36);for(const d of doors){d.open=false;d.slide=0;d.mesh.position.x=0;if(!colliders.includes(d.blocker))colliders.push(d.blocker)}monster.position.set(0,0,-38);document.querySelector('#objective').textContent='Find the stairwell. Follow the emergency lights.';say('The signal is coming from the basement.')}
+function start(){if(game)return;game=true;document.querySelector('#start').style.display='none';renderer.domElement.requestPointerLock?.();say('Find the key. Do not let it get close.')}
+document.querySelector('#begin').onclick=start;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='f'){flash=!flash;spot.visible=flash}if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape')document.exitPointerLock?.()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('click',()=>{if(game&&document.pointerLockElement!==renderer.domElement)renderer.domElement.requestPointerLock?.()});
+addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.0022;pitch=Math.max(-1.1,Math.min(1.1,pitch-e.movementY*.0018))}});
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});for(const ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>keys[k]=false)});
+let touchX=0;function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime;if(game&&!dead){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;let f=(keys.w?1:0)-(keys.s?1:0),side=(keys.d?1:0)-(keys.a?1:0);const mag=Math.hypot(f,side)||1;f/=mag;side/=mag;const sprint=keys.shift&&stamina>0&&f>0,speed=sprint?4.7:2.65;if(sprint)stamina=Math.max(0,stamina-27*dt);else stamina=Math.min(100,stamina+17*dt);const targetX=(-Math.sin(yaw)*f+Math.cos(yaw)*side)*speed,targetZ=(-Math.cos(yaw)*f-Math.sin(yaw)*side)*speed,response=f||side?11:8;player.vx+=(targetX-player.vx)*Math.min(1,response*dt);player.vz+=(targetZ-player.vz)*Math.min(1,response*dt);let dx=player.vx*dt,dz=player.vz*dt;if(blocked(player.x+dx,player.z)){player.vx=0;dx=0}player.x+=dx;if(blocked(player.x,player.z+dz)){player.vz=0;dz=0}player.z+=dz;
+if(keys.turnl)yaw+=dt*1.6;if(keys.turnr)yaw-=dt*1.6;camera.position.set(player.x,1.65+Math.sin(time*8)*Math.min(.025,Math.hypot(player.vx,player.vz)*.004),player.z);spot.position.set(player.x,1.58,player.z);
+const dist=Math.hypot(monster.position.x-player.x,monster.position.z-player.z);if(dist<17){const a=Math.atan2(player.x-monster.position.x,player.z-monster.position.z);const pace=dist<4?1.25:.8;const mx=Math.sin(a)*pace*dt,mz=Math.cos(a)*pace*dt;if(!blocked(monster.position.x+mx,monster.position.z))monster.position.x+=mx;if(!blocked(monster.position.x,monster.position.z+mz))monster.position.z+=mz;monster.lookAt(player.x,1,player.z)}if(dist<1.1){dead=true;say('IT FOUND YOU.');setTimeout(()=>{document.querySelector('#start').style.display='flex';document.querySelector('#panel h1').textContent='THE HOLLOW';document.querySelector('#panel p').textContent='The hospital keeps its secrets. Try another route.';document.querySelector('#begin').textContent='TRY AGAIN';game=false;reset()},1800)}
+if(exitUnlocked&&Math.abs(player.z+50)<1.5){say('You escaped Port Velora.');dead=true;setTimeout(()=>{document.querySelector('#start').style.display='flex';document.querySelector('#panel h1').textContent='YOU ESCAPED';document.querySelector('#panel p').textContent='You made it out of the hospital. The radio is still whispering.';document.querySelector('#begin').textContent='PLAY AGAIN';game=false;reset()},2200)}
+lamps.forEach((l,i)=>{l.intensity=1.2+(Math.sin(time*8+i*17)>.94?Math.random()*1.5:0)});if(interactMsg>0){interactMsg-=dt;if(interactMsg<=0)document.querySelector('#msg').textContent=''}
+document.querySelector('#status').textContent=`FLASHLIGHT: ${flash?'ON':'OFF'} · STAMINA: ${Math.round(stamina)}% · ${hasKey?'KEY FOUND':'KEY MISSING'}`;
+document.querySelector('#objective').textContent=hasKey?'Unlock the basement exit.':'Search the ward for the brass key.';
+}renderer.render(scene,camera)}frame();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
