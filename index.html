@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0718" />
+<meta name="description" content="Vice Heat — an original open-world sunset crime saga. Drive, drift, shoot and outrun the law in Puerto Sol." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ffb347'/%3E%3Cstop offset='1' stop-color='%23ff2d87'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23120b26'/%3E%3Cpath d='M10 46h44v8H10z' fill='%2329e6ff'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3C/svg%3E" />
+<title>Vice Heat — A Sunset Crime Saga</title>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="Vice Heat game view"></canvas>
+  <div id="grain"></div>
+  <div id="damageVignette"></div>
+  <div id="wantedVignette"></div>
+
+  <!-- ===================== HUD ===================== -->
+  <div id="hud" class="hidden" aria-live="off">
+    <div id="missionCard">
+      <div class="mc-top"><span class="mc-dot"></span><span id="chapterLabel">CHAPTER 1</span><span class="mc-sep">/</span><span id="districtTag">PUERTO SOL</span></div>
+      <div id="missionTitle">HOMECOMING</div>
+      <div id="objectiveRow"><span class="obj-diamond">◆</span><span id="objectiveText">Get in the Vortex GT</span><span id="objectiveDist"></span></div>
+    </div>
+
+    <div id="topRight">
+      <div id="wantedRow" aria-label="Wanted level">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div id="moneyRow"><span class="money-label">CASH</span><span id="moneyVal">$250</span></div>
+      <div id="clockRow"><span class="live-dot"></span><span>PUERTO SOL</span><span class="clock-sep">•</span><span>7:42 PM</span></div>
+    </div>
+
+    <div id="evadeWrap" class="hidden">
+      <div class="evade-label"><span id="evadeText">EVADING</span><span id="evadePct">0%</span></div>
+      <div class="evade-bar"><div id="evadeFill"></div></div>
+    </div>
+
+    <div id="areaBanner"><span id="areaBannerText">DOWNTOWN</span><small>PUERTO SOL</small></div>
+
+    <div id="minimapWrap">
+      <div id="minimapFrame">
+        <canvas id="minimap" width="380" height="380"></canvas>
+        <div id="minimapN">N</div>
+        <div id="minimapRing"></div>
+      </div>
+      <div id="districtName">BARRIO DEL SOL</div>
+      <div id="vitals">
+        <div class="vital-row"><span class="vital-icon hp">+</span><div class="vital-bar"><div id="healthFill" class="vital-fill hp"></div></div></div>
+        <div class="vital-row"><span class="vital-icon ar">◆</span><div class="vital-bar"><div id="armorFill" class="vital-fill ar"></div></div></div>
+      </div>
+    </div>
+
+    <div id="weaponPanel">
+      <div class="weapon-label">EQUIPPED</div>
+      <div class="weapon-name">VEGA .45</div>
+      <div class="weapon-ammo"><span id="ammoVal">12</span><span class="ammo-sep">/</span><span class="ammo-max">12</span></div>
+      <div class="weapon-reload" id="reloadHint">R — RELOAD</div>
+    </div>
+
+    <div id="speedo">
+      <div class="speed-top"><span id="carNameVal">VORTEX GT</span><span id="gearVal">D</span></div>
+      <div class="speed-main"><span id="speedVal">0</span><span class="speed-unit">KM/H</span></div>
+      <div class="car-health"><span>CONDITION</span><div class="car-health-bar"><div id="carHealthFill"></div></div></div>
+    </div>
+
+    <div id="crosshair"><span></span><span></span><span></span><span></span><i></i></div>
+    <div id="hitmarker"><span></span><span></span><span></span><span></span></div>
+
+    <div id="prompt" class="hidden"><span id="promptKey">F</span><span id="promptText">Enter Vortex GT</span></div>
+
+    <div id="toasts"></div>
+
+    <div id="subtitle" class="hidden">
+      <div id="speakerName">RICO</div>
+      <div id="speakerText"></div>
+    </div>
+
+    <div id="controlHint">WASD Move · Mouse Aim · LMB Fire · RMB Aim · Shift Sprint · Space Jump · F Enter · Esc Pause</div>
+  </div>
+
+  <button id="audioBtn" title="Toggle sound (M)" aria-label="Toggle sound">SOUND ON</button>
+
+  <!-- ===================== Touch controls ===================== -->
+  <div id="touchUI" class="hidden">
+    <button id="btnPause" aria-label="Pause game">PAUSE</button>
+    <div id="joy"><div id="joyRing"></div><div id="joyKnob"></div></div>
+    <div id="footCtl" class="ctl-cluster">
+      <button class="tbtn small" id="btnReload" aria-label="Reload">RELOAD</button>
+      <button class="tbtn small" id="btnSprint" aria-label="Sprint">RUN</button>
+      <button class="tbtn small" id="btnEnterFoot" aria-label="Enter vehicle">ENTER</button>
+      <button class="tbtn fire" id="btnFire" aria-label="Fire">FIRE</button>
+    </div>
+    <div id="driveCtl" class="ctl-cluster">
+      <button class="tbtn steer" id="btnLeft" aria-label="Steer left">◀</button>
+      <button class="tbtn steer" id="btnRight" aria-label="Steer right">▶</button>
+      <button class="tbtn small" id="btnHand" aria-label="Handbrake">DRIFT</button>
+      <button class="tbtn brake" id="btnBrake" aria-label="Brake / reverse">BRAKE</button>
+      <button class="tbtn gas" id="btnGas" aria-label="Accelerate">GAS</button>
+      <button class="tbtn small" id="btnExit" aria-label="Exit vehicle">EXIT</button>
+    </div>
+  </div>
+
+  <!-- ===================== Start screen ===================== -->
+  <div id="loading">
+    <div class="loading-mark"><span>VH</span></div>
+    <div class="loading-text">LOADING PUERTO SOL</div>
+    <div class="loading-sub">Building streets · tuning engines · mixing neon</div>
+  </div>
+
+  <div id="startScreen" class="hidden">
+    <div class="start-shade"></div>
+    <div class="start-content">
+      <div class="start-kicker"><span class="k-line"></span>PUERTO SOL · 1986<span class="k-line"></span></div>
+      <h1 class="logo" aria-label="Vice Heat">
+        <span class="logo-vice">Vice</span>
+        <span class="logo-heat">HEAT</span>
+      </h1>
+      <div class="logo-sub">A SUNSET CRIME SAGA</div>
+      <p class="start-blurb">Marco Vega is back on the island with a rap sheet, a borrowed muscle car and one last score. <em>Outdrive the law. Own the night.</em></p>
+      <div class="start-actions">
+        <button id="btnStart" class="btn-primary" aria-label="Start"><span class="btn-main">Start</span><span class="btn-sub">STORY MODE</span></button>
+        <button id="btnFree" class="btn-ghost"><span class="btn-main">Free Roam</span><span class="btn-sub">NO RULES · JUST HEAT</span></button>
+      </div>
+      <div class="start-chapters">
+        <div><b>01</b><span>HOMECOMING</span></div>
+        <div><b>02</b><span>REPO RUN</span></div>
+        <div><b>03</b><span>BAD DEAL</span></div>
+        <div><b>04</b><span>SUNSET SHOWDOWN</span></div>
+      </div>
+      <div class="start-controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Drive / move</span></div>
+        <div><kbd>MOUSE</kbd><span>Look &amp; aim</span></div>
+        <div><kbd>LMB</kbd><span>Fire</span></div>
+        <div><kbd>F</kbd><span>Enter / exit</span></div>
+        <div><kbd>SPACE</kbd><span>Handbrake / jump</span></div>
+        <div><kbd>ESC</kbd><span>Pause</span></div>
+      </div>
+      <div class="start-foot">An original open-world crime game. Built with WebGL &amp; Three.js. Best with headphones and keyboard + mouse.</div>
+    </div>
+    <div class="start-badge"><span>18+</span><small>CRIME · ACTION · DRIVING</small></div>
+  </div>
+
+  <!-- ===================== Pause ===================== -->
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="panel">
+      <div class="panel-kicker">TAKE FIVE</div>
+      <h2 class="panel-title">PAUSED</h2>
+      <div class="panel-actions">
+        <button id="btnResume" class="btn-primary"><span class="btn-main">Resume</span></button>
+        <button id="btnRestart" class="btn-ghost"><span class="btn-main">Restart Chapter</span></button>
+        <button id="btnQuit" class="btn-ghost"><span class="btn-main">Quit to Title</span></button>
+      </div>
+      <div class="pause-controls">
+        <div><b>ON FOOT</b><span>WASD move · Mouse aim · LMB fire · RMB precision aim · Shift sprint · Space jump · R reload · F enter car</span></div>
+        <div><b>DRIVING</b><span>W/S throttle &amp; brake · A/D steer · Space handbrake drift · H horn · R recover car · F exit</span></div>
+        <div><b>HEAT</b><span>Break line of sight and stay 45m+ from police cruisers to lose your wanted stars.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Mission complete ===================== -->
+  <div id="completeScreen" class="overlay hidden">
+    <div class="panel complete-panel">
+      <div class="panel-kicker" id="completeKicker">CHAPTER 1 COMPLETE</div>
+      <h2 class="panel-title" id="completeTitle">HOMECOMING</h2>
+      <p class="complete-text" id="completeText"></p>
+      <div class="complete-reward"><span>PAYOUT</span><b id="completeReward">$500</b></div>
+      <div class="panel-actions"><button id="btnNext" class="btn-primary"><span class="btn-main">Next Job</span></button></div>
+    </div>
+  </div>
+
+  <!-- ===================== Fail ===================== -->
+  <div id="failScreen" class="overlay hidden">
+    <div class="panel fail-panel">
+      <div class="panel-kicker">THE CITY DOESN'T FORGIVE</div>
+      <h2 class="panel-title fail-title">FLATLINED</h2>
+      <p class="complete-text" id="failReason">You bought it on the streets of Puerto Sol.</p>
+      <div class="panel-actions">
+        <button id="btnRetry" class="btn-primary"><span class="btn-main">Retry</span></button>
+        <button id="btnFailQuit" class="btn-ghost"><span class="btn-main">Quit to Title</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fadeOverlay"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
