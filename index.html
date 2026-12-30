@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23091622'/%3E%3Cpath d='M14 42h36l-5-14H19z' fill='%23ffc24a'/%3E%3Ccircle cx='22' cy='44' r='5' fill='%2317222b'/%3E%3Ccircle cx='42' cy='44' r='5' fill='%2317222b'/%3E%3C/svg%3E">
+<title>Port Velora Heat — 3D Edition</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08131c;color:#fff;touch-action:none}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}.panel{position:absolute;top:15px;left:15px;background:linear-gradient(145deg,#091923ed,#101d29df);border:1px solid #ffffff20;border-radius:15px;padding:12px 15px;min-width:190px;box-shadow:0 12px 34px #0006;backdrop-filter:blur(8px)}.money{font-size:26px;font-weight:950;color:#ffd166;letter-spacing:-.7px}.stats{display:flex;align-items:center;justify-content:space-between;margin-top:3px}.stars{color:#ff5964;letter-spacing:3px;font-size:17px;text-shadow:0 0 12px #fb3548}.speed{font-size:12px;color:#c1d0d9;font-weight:800}.health{height:6px;background:#263743;border-radius:8px;margin-top:9px;overflow:hidden}.health span{display:block;height:100%;background:linear-gradient(90deg,#2cdda0,#d8e859);width:100%;transition:width .2s}.zone{font-size:10px;color:#96adba;margin-top:7px;letter-spacing:1.5px;font-weight:800}.mission{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:#091923e8;border:1px solid #ffffff22;border-radius:13px;padding:10px 18px;font-size:13px;font-weight:750;text-align:center;min-width:280px;max-width:min(65vw,520px);box-shadow:0 10px 28px #0004}.mission small{display:block;color:#a8beca;font-size:10px;font-weight:600;margin-top:3px;letter-spacing:.3px}.hint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:11px;color:#d4e1eb;background:#091923c9;padding:9px 14px;border:1px solid #ffffff16;border-radius:10px;white-space:nowrap;letter-spacing:.2px}.toast{position:absolute;top:82px;left:50%;transform:translate(-50%,-8px);padding:10px 16px;background:#fac65bee;color:#15212a;font-weight:900;border-radius:9px;opacity:0;transition:.25s;box-shadow:0 6px 25px #0005}.toast.show{opacity:1;transform:translate(-50%,0)}#start,#end{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 22%,#24566a80,transparent 42%),linear-gradient(125deg,#06111df2,#101c2bee);z-index:5;text-align:center;padding:24px}#end{display:none;z-index:6}#start section,#end section{max-width:620px}h1{font-size:clamp(42px,10vw,82px);line-height:.88;margin:0 0 18px;color:#ffc247;letter-spacing:2px;text-shadow:0 5px 0 #7e3e14,0 13px 35px #000a}p{color:#d2dfeb;line-height:1.55}.eyebrow{font-size:11px;letter-spacing:3px;font-weight:900;color:#8ed4da;margin-bottom:12px}button{border:0;border-radius:12px;background:#ffc247;color:#10151a;font-weight:950;font-size:15px;padding:14px 30px;cursor:pointer;box-shadow:0 5px 0 #a96519;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}.key{display:inline-block;border:1px solid #ffffff32;background:#ffffff0b;padding:2px 6px;border-radius:5px;font-size:11px;color:#fff}#touch{position:fixed;inset:auto 12px 14px;display:none;justify-content:space-between;align-items:end;pointer-events:none;z-index:3}.cluster{display:grid;grid-template-columns:repeat(3,49px);gap:5px;pointer-events:auto}.cluster button,.actions button{width:49px;height:49px;padding:0;background:#102333c9;color:#fff;border:1px solid #ffffff55;box-shadow:0 4px 14px #0005;font-size:17px;touch-action:none}.actions{display:flex;gap:7px;pointer-events:auto}.actions button{width:62px;font-size:11px}#map{position:fixed;right:15px;top:15px;width:132px;height:132px;border-radius:14px;border:1px solid #ffffff45;background:#081923c9;box-shadow:0 8px 24px #0005;pointer-events:none}#map canvas{width:100%;height:100%;border-radius:14px}@media(pointer:coarse){#touch{display:flex}.hint{bottom:134px}.mission{top:auto;bottom:198px;max-width:85vw;min-width:0}#map{top:15px;right:15px;width:102px;height:102px}.panel{top:15px;left:12px;min-width:168px;padding:10px 12px}}
+</style>
+</head>
+<body>
+<div id="start"><section><div class="eyebrow">A HARBOR CITY UNDER PRESSURE</div><h1>PORT VELORA<br>HEAT</h1><p>Jules Mercer needs a fast car and a clean getaway. Weave through the harbor, deliver hot packages, and keep one step ahead of Harbor Patrol.</p><p><span class="key">WASD</span> drive / walk &nbsp; <span class="key">E</span> enter / exit &nbsp; <span class="key">SPACE</span> handbrake &nbsp; <span class="key">M</span> mute</p><button id="go">ENTER THE CITY</button></section></div>
+<div id="end"><section><div class="eyebrow">THE CITY REMEMBERS</div><h1>RUN OVER</h1><p id="endcopy">The harbor patrol caught up.</p><button id="again">TRY AGAIN</button></section></div>
+<div id="hud"><div class="panel"><div class="money" id="cash">$250</div><div class="stats"><div class="stars" id="stars">☆☆☆☆☆</div><div class="speed" id="speed">0 KM/H</div></div><div class="health"><span id="hp"></span></div><div class="zone" id="zone">PORT VELORA · DOCKSIDE</div></div><div class="mission" id="mission">Find a car and explore the city<small>Walk up to a parked car and press E</small></div><div class="hint">WASD / arrows · E enter/exit · SPACE handbrake · M mute</div><div class="toast" id="toast">DELIVERY COMPLETE</div></div><div id="map"><canvas id="mapcanvas" width="264" height="264"></canvas></div>
+<div id="touch"><div class="cluster"><i></i><button data-k="u">▲</button><i></i><button data-k="l">◀</button><button data-k="d">▼</button><button data-k="r">▶</button></div><div class="actions"><button data-k="e">ENTER</button><button data-k="f">BRAKE</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s), scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9ab8c5);scene.fog=new THREE.FogExp2(0x9ab8c5,.00128);
+const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,.1,1400);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc9e7ef,0x35444a,2.0));const sun=new THREE.DirectionalLight(0xffe0b0,3.3);sun.position.set(-180,260,100);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-320;sun.shadow.camera.right=320;sun.shadow.camera.top=320;sun.shadow.camera.bottom=-320;sun.shadow.bias=-.0002;scene.add(sun);
+const mat=(color,roughness=.85,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const mats={asphalt:mat(0x313d43),sidewalk:mat(0x9c9b8c),concrete:mat(0xc1bba7),water:mat(0x2a8991,.3,.25),yellow:mat(0xffc24a),white:mat(0xf6edcf),dark:mat(0x17232b),glass:mat(0x385b68,.3,.3),brick:mat(0xb7664c),cream:mat(0xc9b58e),blue:mat(0x547b87),sage:mat(0x718577),roof:mat(0x4c5352)};
+function box(parent,x,y,z,w,h,d,material,cast=true,receive=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=receive;parent.add(o);return o}
+// Harbor ground and water
+const ground=box(scene,0,-1.2,0,600,2,600,mat(0xbab39f),false);const water=box(scene,322,-1.4,0,170,1.1,650,mats.water,false);water.material.side=THREE.DoubleSide;
+const roadMat=mats.asphalt;for(let i=-240;i<=240;i+=80){box(scene,i,-.12,0,16,.22,520,roadMat,false);box(scene,0,-.12,i,520,.22,16,roadMat,false);box(scene,i,.008,0,.18,.025,520,mats.white,false,false);box(scene,0,.008,i,520,.025,.18,mats.white,false,false);}
+// Lane dashes and crosswalks, repeated with restrained detail
+const dashMat=mat(0xe5d6a5);for(let a=-240;a<=240;a+=24){for(let i=-240;i<=240;i+=80){box(scene,i,0.015,a,0.22,.025,3,dashMat,false,false);box(scene,a,.015,i,3,.025,.22,dashMat,false,false)}}
+// Tidy sidewalks and colorful harbor blocks
+const curb=mat(0x777e78), buildingMats=[mats.brick,mats.cream,mats.blue,mats.sage,mat(0xd0a47b),mat(0x8c7770)];
+const colliders=[], buildings=[], windowMatrices=[], windowDummy=new THREE.Object3D();
+const windowMaterial=mat(0x73949a,.28,.28),windowGeometry=new THREE.BoxGeometry(1.45,1.5,.04);
+for(let ix=0;ix<6;ix++)for(let iz=0;iz<6;iz++){
+ const x=-200+ix*80,z=-200+iz*80;box(scene,x,-.01,z,63,.18,63,mats.sidewalk,false);box(scene,x,-.025,z,57,.2,57,mat(0xa6a08e),false);
+ // street trees, planters and old-fashioned lamp posts on alternating corners
+ for(const [tx,tz] of [[x-25,z-25],[x+25,z+24]]){if((ix+iz+(tx>x?1:0))%2===0){box(scene,tx,.45,tz,2,.75,2,mat(0x555c50),false);const trunk=box(scene,tx,2,tz,.42,3,.42,mat(0x77583e));const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(2.15,1),mat((ix+iz)%3===0?0x4f7962:0x608367));crown.position.set(tx,4.2,tz);crown.castShadow=true;scene.add(crown)}else{box(scene,tx,2.1,tz,.16,4.2,.16,mat(0x253039));box(scene,tx,4.25,tz,.72,.24,.55,mat(0xe4c98a,.3,.2));}}
+ // Leave a walkable plaza near the spawn; elsewhere use mixed rooflines
+ if(ix===0&&iz===0)continue;
+ const w=24+((ix*7+iz*11)%4)*4,d=25+((ix*13+iz*3)%4)*4,h=14+((ix*17+iz*5)%5)*5;
+ const bx=x+((ix+iz)%2?6:-5),bz=z+((ix*2+iz)%2?4:-5),group=new THREE.Group();group.position.set(bx,0,bz);scene.add(group);
+ const wall=buildingMats[(ix*3+iz*5)%buildingMats.length];box(group,0,h/2,0,w,h,d,wall);box(group,0,h+.25,0,w+1,.5,d+1,mats.roof);box(group,0,h+.58,0,w*.45,.18,d*.42,mat(0x736d5c));
+ // Windows share an instanced mesh so the skyline stays fast on laptops and phones
+ const putWindow=(wx,wy,wz,side=false)=>{windowDummy.position.set(bx+wx,wy,bz+wz);windowDummy.rotation.set(0,side?Math.PI/2:0,0);windowDummy.updateMatrix();windowMatrices.push(windowDummy.matrix.clone())};
+ for(let y=3.4;y<h-1;y+=3.1){for(let xx=-w/2+2;xx<w/2-1;xx+=3.1){putWindow(xx,y,-d/2-.012);putWindow(xx,y,d/2+.012)}for(let zz=-d/2+2;zz<d/2-1;zz+=3.1){putWindow(-w/2-.012,y,zz,true);putWindow(w/2+.012,y,zz,true)}}
+ // Rooftop ventilation, vents and a tiny water tank
+ box(group,-w*.22,h+.9,-d*.2,2.8,1.2,2.4,mat(0x798078));box(group,w*.2,h+1.6,d*.2,2,3.2,2,mat(0x68706d));
+ buildings.push({x:bx,z:bz,w:w+2,d:d+2});colliders.push({x:bx,z:bz,w:w+2,d:d+2});
+}
+const windowMesh=new THREE.InstancedMesh(windowGeometry,windowMaterial,windowMatrices.length);windowMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);windowMatrices.forEach((m,i)=>windowMesh.setMatrixAt(i,m));windowMesh.castShadow=false;windowMesh.receiveShadow=true;scene.add(windowMesh);
+// Boardwalk, piers and colorful cargo at the eastern waterfront
+box(scene,245,.1,0,28,.5,500,mat(0xb78d63),false);for(let z=-185;z<=185;z+=55){box(scene,265,.1,z,45,.45,9,mat(0x9b7758),false);for(const x of [248,279])for(const dz of [-3.6,3.6])box(scene,x,-1.2,z+dz,1,3,1,mat(0x584b3d),false)}
+for(const [x,z,c] of [[259,-120,0xd66b47],[268,-110,0xd6ae52],[255,76,0x597e8a],[267,86,0xc5654c],[260,168,0xd3a24d]]){const cargo=mat(c);box(scene,x,2.1,z,7,4.2,7,cargo);for(let k=-2;k<=2;k++)box(scene,x+k*1.35,2.1,z+3.55,.09,4,.09,mat(0x654e3a))}
+// A working dock crane silhouette
+const craneMat=mat(0x354c50,.55,.3);box(scene,252,11,-177,5,21,5,craneMat);box(scene,263,21,-177,28,3,4,mat(0xd08b4c));box(scene,275,14,-177,2,15,2,craneMat);box(scene,273,6,-177,.5,13,.5,mat(0x222e32));
+function makeCar(color=0xe34f3c,police=false){
+ const g=new THREE.Group(),paint=mat(color,.42,.12),glass=mat(0x243b49,.22,.35),tire=mat(0x171b1d),chrome=mat(0xa6b7b7,.25,.7);
+ box(g,0,.78,0,2.18,.72,4.25,paint);box(g,0,1.34,-.16,1.78,.74,2.28,glass);box(g,0,1.05,-1.25,2,.22,1.16,paint);box(g,0,1.05,1.4,2,.22,.8,paint);
+ for(const x of [-1.12,1.12])for(const z of [-1.35,1.35]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,14),tire);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.47,z);wheel.castShadow=true;g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.3,12),chrome);hub.rotation.z=Math.PI/2;hub.position.copy(wheel.position);g.add(hub)}
+ for(const x of [-.72,.72]){box(g,x,.99,-2.14,.42,.27,.12,mat(0xffedb5,.25));box(g,x,1,2.14,.43,.28,.12,mat(0xe63c31,.3));}
+ if(police){box(g,0,1.8,-.1,1.3,.15,.37,mat(0xe9e5d7));box(g,-.43,1.95,-.1,.42,.16,.28,mat(0x367bec,.2));box(g,.43,1.95,-.1,.42,.16,.28,mat(0xe64545,.2));}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);return g
+}
+const playerCar=makeCar(0xc94335),avatar=new THREE.Group();scene.add(avatar);
+const coat=mat(0x277f83),skin=mat(0xc99068),pants=mat(0x263343),shoe=mat(0x191f23);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.65,4,8),coat);torso.position.y=1.15;torso.castShadow=true;avatar.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),skin);head.position.y=1.9;head.castShadow=true;avatar.add(head);
+for(const x of [-.2,.2]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.56,3,7),pants);leg.position.set(x,.46,0);leg.castShadow=true;avatar.add(leg);box(avatar,x,.1,-.08,.32,.16,.53,shoe)}
+const pickups=[new THREE.Vector3(80,0,-80),new THREE.Vector3(-80,0,0),new THREE.Vector3(160,0,160),new THREE.Vector3(-160,0,80),new THREE.Vector3(0,0,-160)];
+const drops=[new THREE.Vector3(-80,0,160),new THREE.Vector3(80,0,160),new THREE.Vector3(-160,0,-80),new THREE.Vector3(0,0,80),new THREE.Vector3(160,0,0)];
+const marker=new THREE.Group();scene.add(marker);const ring=new THREE.Mesh(new THREE.TorusGeometry(4,.25,8,36),mat(0xffc247,.4,.15));ring.rotation.x=Math.PI/2;ring.position.y=.5;marker.add(ring);const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,7,10,1,true),new THREE.MeshBasicMaterial({color:0xffbd4a,transparent:true,opacity:.22}));beacon.position.y=3.7;marker.add(beacon);const beaconTop=new THREE.Mesh(new THREE.SphereGeometry(.62,12,10),new THREE.MeshBasicMaterial({color:0xffd26a}));beaconTop.position.y=7.6;marker.add(beaconTop);
+let stage=0,job=0,cash=250,health=100,heat=0,active=false,inCar=false,dead=false,speed=0,heading=0,toastTimer=0,crashCooldown=0,policeCar=null,policeHeatTimer=0,policeDist=1e4;
+const keys={};let held={u:false,d:false,l:false,r:false,f:false};const player={x:-203,z:193,yaw:0};playerCar.position.set(-200,0,193);avatar.position.set(player.x,0,player.z);marker.position.copy(pickups[0]);
+function showToast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');toastTimer=2.2}
+function setMission(){if(stage===0){marker.position.copy(pickups[job%pickups.length]);$('#mission').innerHTML='Pick up the package<small>Follow the gold beacon · deliver it for a cash bonus</small>'}else{marker.position.copy(drops[job%drops.length]);$('#mission').innerHTML='Package secured — make the drop<small>Keep moving · Harbor Patrol is watching</small>'}}
+setMission();
+function addHeat(n){heat=Math.min(5,heat+n);policeHeatTimer=10;$('#stars').textContent='★'.repeat(Math.ceil(heat))+'☆'.repeat(5-Math.ceil(heat))}
+function onFootPosition(){return inCar?playerCar.position:avatar.position}
+function tryEnter(){if(!active||dead)return;if(inCar){inCar=false;player.x=playerCar.position.x+Math.cos(heading)*3;player.z=playerCar.position.z-Math.sin(heading)*3;avatar.position.set(player.x,0,player.z);avatar.rotation.y=heading;avatar.visible=true;playerCar.visible=true;showToast('ON FOOT');return}const dx=playerCar.position.x-player.x,dz=playerCar.position.z-player.z;if(dx*dx+dz*dz<28){inCar=true;avatar.visible=false;playerCar.visible=true;heading=playerCar.rotation.y;showToast('CAR JACKED — MOVE!')}else showToast('NO CAR NEARBY')}
+function nearBuilding(x,z){for(const b of colliders){const px=Math.max(b.x-b.w/2,Math.min(x,b.x+b.w/2)),pz=Math.max(b.z-b.d/2,Math.min(z,b.z+b.d/2));if((x-px)**2+(z-pz)**2<2.4**2)return true}return false}
+// Slow neighborhood traffic gives the streets a sense of life without blocking the route.
+const traffic=[];for(let i=0;i<5;i++){const c=makeCar([0x4c8792,0xd1a65a,0x718675,0xd4d0be,0x856879][i]);const row=[-160,-80,80,160,0][i],z=-215-i*16;c.position.set(row,0,z);c.rotation.y=i%2?Math.PI:0;traffic.push({mesh:c,axis:'z',lane:row,dir:i%2?1:-1,speed:5+i%3*1.5,phase:z})}
+let audio=null,engineOsc=null,engineGain=null,muted=false;
+function initAudio(){try{audio=new (window.AudioContext||window.webkitAudioContext)();engineOsc=audio.createOscillator();engineGain=audio.createGain();engineOsc.type='sawtooth';engineOsc.frequency.value=55;engineGain.gain.value=.0001;engineOsc.connect(engineGain);engineGain.connect(audio.destination);engineOsc.start()}catch(e){}}
+function setSound(){if(!audio)return;engineGain.gain.setTargetAtTime((muted||!inCar)?0.0001:0.018,audio.currentTime,.12)}
+function startGame(){if(active)return;active=true;$('#start').style.display='none';initAudio();setSound();}
+$('#go').addEventListener('click',startGame);$('#again').addEventListener('click',()=>location.reload());
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)tryEnter();if(k==='m'&&!e.repeat){muted=!muted;setSound();showToast(muted?'SOUND MUTED':'SOUND ON')}});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in held)held[k]=false});
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k,down=e=>{e.preventDefault();held[k]=true;if(k==='e')tryEnter()};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',e=>{e.preventDefault();held[k]=false});b.addEventListener('pointercancel',()=>held[k]=false);b.addEventListener('pointerleave',()=>held[k]=false)});
+function pressed(...names){return names.some(n=>keys[n]||held[n])}
+function finishJob(){const pos=onFootPosition();if(stage===0){stage=1;addHeat(.9);showToast('PACKAGE SECURED · GET TO THE DROP');setMission()}else{cash+=550;job++;stage=0;heat=Math.max(0,heat-.45);$('#cash').textContent='$'+cash.toLocaleString();showToast('DELIVERY COMPLETE  +$550');setMission()}}
+function finishGame(){dead=true;$('#endcopy').textContent=`Harbor Patrol closed in. You made $${cash.toLocaleString()} and completed ${job} ${job===1?'delivery':'deliveries'}.`;$('#end').style.display='grid'}
+function update(dt,time){if(!active||dead)return;dt=Math.min(dt,.045);crashCooldown=Math.max(0,crashCooldown-dt);toastTimer=Math.max(0,toastTimer-dt);if(toastTimer===0)$('#toast').classList.remove('show');
+ const forward=pressed('w','arrowup','u'),back=pressed('s','arrowdown','d'),left=pressed('a','arrowleft','l'),right=pressed('d','arrowright','r'),brake=pressed(' ','f');
+ if(inCar){let accel=forward?1:back?-1:0;speed+=accel*(accel<0?15:24)*dt;speed*=Math.exp(-(brake?5.5:1.05)*dt);speed=THREE.MathUtils.clamp(speed,-10,31);const steer=(left?1:0)-(right?1:0);if(Math.abs(speed)>.3)heading+=steer*1.72*dt*Math.sign(speed)*(0.28+Math.min(Math.abs(speed)/13,1));playerCar.rotation.y=heading;const oldX=playerCar.position.x,oldZ=playerCar.position.z;playerCar.position.x-=Math.sin(heading)*speed*dt;playerCar.position.z-=Math.cos(heading)*speed*dt;
+  if(Math.abs(playerCar.position.x)>250||Math.abs(playerCar.position.z)>250||nearBuilding(playerCar.position.x,playerCar.position.z)){playerCar.position.x=oldX;playerCar.position.z=oldZ;if(Math.abs(speed)>5&&crashCooldown===0){health=Math.max(0,health-Math.min(18,Math.abs(speed)*.48));addHeat(.55);crashCooldown=.85;showToast('CRASH · WATCH THE BUILDINGS')}speed*=-.27}
+  if(audio&&engineOsc){engineOsc.frequency.setTargetAtTime(45+Math.abs(speed)*7,audio.currentTime,.08);engineGain.gain.setTargetAtTime(muted?0.0001:0.016+Math.abs(speed)*0.0005,audio.currentTime,.1)}
+ }else{speed=0;const turn=(left?1:0)-(right?1:0);heading+=turn*2.35*dt;const go=(forward?1:0)-(back?1:0),side=(right?1:0)-(left?1:0),walk=go*5.2,strafe=side*3.4;const nx=avatar.position.x+(-Math.sin(heading)*walk+Math.cos(heading)*strafe)*dt,nz=avatar.position.z+(-Math.cos(heading)*walk-Math.sin(heading)*strafe)*dt;if(Math.abs(nx)<250&&Math.abs(nz)<250&&!nearBuilding(nx,nz))avatar.position.set(nx,0,nz);avatar.rotation.y=heading}
+ const pos=onFootPosition();if(pos.distanceTo(marker.position)<9){finishJob()}
+ for(const t of traffic){t.mesh.position.z+=t.dir*t.speed*dt;if(t.mesh.position.z>250)t.mesh.position.z=-250;if(t.mesh.position.z< -250)t.mesh.position.z=250}
+ // Wanted patrol searches from a nearby street and pursues only while the heat is active.
+ if(heat>=.8&&!policeCar){policeCar=makeCar(0xe8e5d9,true);const a=Math.atan2(pos.x-playerCar.position.x,pos.z-playerCar.position.z);policeCar.position.set(THREE.MathUtils.clamp(pos.x+Math.sin(a)*66,-225,225),0,THREE.MathUtils.clamp(pos.z+Math.cos(a)*66,-225,225));policeHeatTimer=10}
+ if(policeCar){const dx=pos.x-policeCar.position.x,dz=pos.z-policeCar.position.z;policeDist=Math.hypot(dx,dz);const target=Math.atan2(-dx,-dz),diff=Math.atan2(Math.sin(target-policeCar.rotation.y),Math.cos(target-policeCar.rotation.y));policeCar.rotation.y+=THREE.MathUtils.clamp(diff,-1.25*dt,1.25*dt);const chaseSpeed=heat>2.5?17:12;policeCar.position.x-=Math.sin(policeCar.rotation.y)*chaseSpeed*dt;policeCar.position.z-=Math.cos(policeCar.rotation.y)*chaseSpeed*dt;policeCar.position.x=THREE.MathUtils.clamp(policeCar.position.x,-248,248);policeCar.position.z=THREE.MathUtils.clamp(policeCar.position.z,-248,248);if(policeDist<4.2&&crashCooldown===0){health=Math.max(0,health-(inCar?6:11));if(inCar)speed*=.55;crashCooldown=1.05;showToast('HARBOR PATROL · BREAK AWAY')}
+  if(policeDist>58)policeHeatTimer-=dt;else policeHeatTimer=10;if(policeHeatTimer<=0){heat=Math.max(0,heat-.35);policeHeatTimer=5;$('#stars').textContent='★'.repeat(Math.ceil(heat))+'☆'.repeat(5-Math.ceil(heat));if(heat<.8){scene.remove(policeCar);policeCar=null;showToast('YOU LOST THE PATROL')}}
+ }
+ $('#cash').textContent='$'+cash.toLocaleString();$('#hp').style.width=health+'%';$('#speed').textContent=inCar?Math.round(Math.abs(speed)*3.6)+' KM/H':'ON FOOT';
+ const zone=pos.x>185?'EAST PIER':pos.x< -145?'OLD TOWN':pos.z< -145?'UPTOWN':pos.z>145?'SOUTH MARKET':'PORT VELORA · MARKET ROW';$('#zone').textContent='PORT VELORA · '+zone;
+ marker.rotation.y+=dt*.7;marker.position.y=Math.sin(time*2.2)*.2;
+ const dist=inCar?16:10,camTarget=new THREE.Vector3(pos.x+Math.sin(heading)*dist,dist*.62,pos.z+Math.cos(heading)*dist),look=new THREE.Vector3(pos.x,1.25,pos.z);camera.position.lerp(camTarget,1-Math.exp(-4.3*dt));camera.lookAt(look);drawMap();if(health<=0)finishGame()
+}
+function drawMap(){
+  const c=$('#mapcanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,264,264);ctx.fillStyle='#15353e';ctx.fillRect(0,0,264,264);ctx.fillStyle='#267680';ctx.fillRect(251,0,13,264);ctx.fillStyle='#b79870';ctx.fillRect(238,0,13,264);ctx.fillStyle='#29383c';
+  for(let i=-240;i<=240;i+=80){const px=(i+250)*.51;ctx.fillRect(px-4,0,8,264);ctx.fillRect(0,px-4,264,8)}
+  ctx.fillStyle='#827f70';for(const b of buildings)ctx.fillRect((b.x-b.w/2+250)*.51,(b.z-b.d/2+250)*.51,b.w*.51,b.d*.51);
+  const pos=onFootPosition(),px=(pos.x+250)*.51,pz=(pos.z+250)*.51;ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc((marker.position.x+250)*.51,(marker.position.z+250)*.51,4,0,Math.PI*2);ctx.fill();
+  if(policeCar&&heat>.1){ctx.fillStyle='#ff545c';ctx.beginPath();ctx.arc((policeCar.position.x+250)*.51,(policeCar.position.z+250)*.51,3.8,0,Math.PI*2);ctx.fill()}
+  ctx.save();ctx.translate(px,pz);ctx.rotate(-heading);ctx.fillStyle='#fff4c9';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.fill();ctx.restore()
+ }
+ let last=performance.now();function frame(now){requestAnimationFrame(frame);const dt=(now-last)/1000;last=now;update(dt,now/1000);renderer.render(scene,camera)}requestAnimationFrame(frame);
+camera.position.set(-203,11,214);camera.lookAt(-200,1,193);
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
+
