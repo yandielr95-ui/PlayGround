@@ -1,18 +1,11 @@
-# PlayGround
+# Jujutsu Duel: Gojo vs Meguna
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+Open `index.html` in a browser or run `./start.sh`.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Controls
+- A / D: Move
+- W: Jump
+- J: Attack
+- K: Domain Expansion
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/yandielr95-ui/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/yandielr95-ui/PlayGround)
-
-- 🎮 [Open the project](https://go.ondev.store/yandielr95-ui/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/yandielr95-ui/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/yandielr95-ui/PlayGround).
-- 🛠️ [Check build runs](https://github.com/yandielr95-ui/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/yandielr95-ui/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/yandielr95-ui).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+Mobile touch controls are included.
